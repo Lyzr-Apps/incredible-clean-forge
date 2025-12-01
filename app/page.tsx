@@ -37,6 +37,10 @@ export default function HomePage() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const scrollRef = useRef<HTMLDivElement>(null)
 
+  const getCurrentConversation = () => {
+    return conversations.find(c => c.id === currentConversationId)
+  }
+
   // Initialize first conversation on mount
   useEffect(() => {
     const newConversation: Conversation = {
@@ -54,11 +58,7 @@ export default function HomePage() {
     if (scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' })
     }
-  }, [getCurrentConversation()?.messages])
-
-  const getCurrentConversation = () => {
-    return conversations.find(c => c.id === currentConversationId)
-  }
+  }, [conversations, currentConversationId])
 
   const updateConversationTitle = (conversationId: string, messages: Message[]) => {
     setConversations(prev =>
